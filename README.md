@@ -60,8 +60,8 @@
 Примеры команд из корня репозитория:
 
 ```powershell
-.\2026-04-11\tools\spin.exe .\2026-04-18\models\leader_lcr.pml
-.\2026-04-11\tools\spin.exe -run .\2026-04-18\models\task2_verify_simple_model.pml
+spin .\2026-04-18\models\leader_lcr.pml
+spin -run .\2026-04-18\models\task2_verify_simple_model.pml
 ```
 
 ## Шпаргалка по SPIN
@@ -71,7 +71,7 @@
 ### 1. Проверить, что SPIN установлен
 
 ```powershell
-.\2026-04-11\tools\spin.exe -V
+spin -V
 ```
 
 ### 2. Просто посмотреть исполнение модели
@@ -79,13 +79,13 @@
 Обычный запуск симуляции:
 
 ```powershell
-.\2026-04-11\tools\spin.exe .\2026-04-18\models\leader_lcr.pml
+spin .\2026-04-18\models\leader_lcr.pml
 ```
 
 Более подробный вывод со строками, глобальными и локальными переменными:
 
 ```powershell
-.\2026-04-11\tools\spin.exe -p -g -l .\2026-04-18\models\leader_lcr.pml
+spin -p -g -l .\2026-04-18\models\leader_lcr.pml
 ```
 
 ### 3. Запустить интерактивный режим
@@ -93,13 +93,13 @@
 Интерактивная случайная симуляция:
 
 ```powershell
-.\2026-04-11\tools\spin.exe -i .\2026-04-18\models\leader_lcr.pml
+spin -i .\2026-04-18\models\leader_lcr.pml
 ```
 
 Интерактивный режим с подробным выводом:
 
 ```powershell
-.\2026-04-11\tools\spin.exe -i -p -g -l .\2026-04-18\models\leader_lcr.pml
+spin -i -p -g -l .\2026-04-18\models\leader_lcr.pml
 ```
 
 ### 4. Сгенерировать верификатор `pan.c`
@@ -107,13 +107,13 @@
 Классический вариант:
 
 ```powershell
-.\2026-04-11\tools\spin.exe -a .\2026-04-18\models\leader_lcr.pml
+spin -a .\2026-04-18\models\leader_lcr.pml
 ```
 
 Более многословный режим:
 
 ```powershell
-.\2026-04-11\tools\spin.exe -v -a .\2026-04-18\models\leader_lcr.pml
+spin -v -a .\2026-04-18\models\leader_lcr.pml
 ```
 
 После этого в текущей рабочей папке появятся `pan.c`, `pan.h`, `pan.b`, `pan.m`, `pan.t`, `pan.p` и временные служебные файлы.
@@ -157,15 +157,15 @@ gcc -o pan.exe pan.c -DNOCLAIM
 SPIN сам сгенерирует `pan.c`, соберет и запустит проверку:
 
 ```powershell
-.\2026-04-11\tools\spin.exe -run .\2026-04-18\models\task2_verify_simple_model.pml
+spin -run .\2026-04-18\models\task2_verify_simple_model.pml
 ```
 
 Для модели с несколькими LTL-свойствами можно выбрать конкретное имя свойства:
 
 ```powershell
-.\2026-04-11\tools\spin.exe -search -ltl p1 .\2026-04-18\models\leader_lcr.pml
-.\2026-04-11\tools\spin.exe -search -ltl p2 .\2026-04-18\models\leader_lcr.pml
-.\2026-04-11\tools\spin.exe -search -ltl p3 .\2026-04-18\models\leader_lcr.pml
+spin -search -ltl p1 .\2026-04-18\models\leader_lcr.pml
+spin -search -ltl p2 .\2026-04-18\models\leader_lcr.pml
+spin -search -ltl p3 .\2026-04-18\models\leader_lcr.pml
 ```
 
 ### 8. Посмотреть trail после ошибки
@@ -173,13 +173,13 @@ SPIN сам сгенерирует `pan.c`, соберет и запустит �
 Если при проверке появился `.trail`, его можно воспроизвести так:
 
 ```powershell
-.\2026-04-11\tools\spin.exe -t .\2026-04-18\models\task2_verify_simple_model.pml
+spin -t .\2026-04-18\models\task2_verify_simple_model.pml
 ```
 
 Подробное воспроизведение trail:
 
 ```powershell
-.\2026-04-11\tools\spin.exe -p -g -l -t .\2026-04-18\models\task2_verify_simple_model.pml
+spin -p -g -l -t .\2026-04-18\models\task2_verify_simple_model.pml
 ```
 
 ### 9. Полезные замечания
