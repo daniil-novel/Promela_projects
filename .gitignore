@@ -1,0 +1,7 @@
+# Future SPIN artifacts that may appear again in the repository root
+/pan
+/pan.exe
+/pan_*.exe
+/pan.[bchmpt]
+/_spin_nvr.tmp
+/*.trail

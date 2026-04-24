@@ -1,0 +1,31 @@
+never p1 {    /* !(<> (elected)) */
+accept_init:
+T0_init:
+	do
+	:: (! ((elected))) -> goto T0_init
+	od;
+}
+never p2 {    /* !([] ((leaders_count<=1))) */
+T0_init:
+	do
+	:: atomic { (! (((leaders_count<=1)))) -> assert(!(! (((leaders_count<=1))))) }
+	:: (1) -> goto T0_init
+	od;
+accept_all:
+	skip
+}
+never p3 {    /* !([] ((! (elected)) || ([] ((elected) && ((elected_id==(4-1))))))) */
+T0_init:
+	do
+	:: atomic { (! ((! (elected))) && ! (((elected) && ((elected_id==(4-1)))))) -> assert(!(! ((! (elected))) && ! (((elected) && ((elected_id==(4-1))))))) }
+	:: (! ((! (elected)))) -> goto T0_S4
+	:: (1) -> goto T0_init
+	od;
+T0_S4:
+	do
+	:: atomic { (! (((elected) && ((elected_id==(4-1)))))) -> assert(!(! (((elected) && ((elected_id==(4-1))))))) }
+	:: (1) -> goto T0_S4
+	od;
+accept_all:
+	skip
+}
