@@ -64,6 +64,133 @@
 .\2026-04-11\tools\spin.exe -run .\2026-04-18\models\task2_verify_simple_model.pml
 ```
 
+## Шпаргалка по SPIN
+
+Ниже приведены самые частые команды для работы с `.pml` файлами из PowerShell. Во всех примерах файл модели ставится последним аргументом.
+
+### 1. Проверить, что SPIN установлен
+
+```powershell
+.\2026-04-11\tools\spin.exe -V
+```
+
+### 2. Просто посмотреть исполнение модели
+
+Обычный запуск симуляции:
+
+```powershell
+.\2026-04-11\tools\spin.exe .\2026-04-18\models\leader_lcr.pml
+```
+
+Более подробный вывод со строками, глобальными и локальными переменными:
+
+```powershell
+.\2026-04-11\tools\spin.exe -p -g -l .\2026-04-18\models\leader_lcr.pml
+```
+
+### 3. Запустить интерактивный режим
+
+Интерактивная случайная симуляция:
+
+```powershell
+.\2026-04-11\tools\spin.exe -i .\2026-04-18\models\leader_lcr.pml
+```
+
+Интерактивный режим с подробным выводом:
+
+```powershell
+.\2026-04-11\tools\spin.exe -i -p -g -l .\2026-04-18\models\leader_lcr.pml
+```
+
+### 4. Сгенерировать верификатор `pan.c`
+
+Классический вариант:
+
+```powershell
+.\2026-04-11\tools\spin.exe -a .\2026-04-18\models\leader_lcr.pml
+```
+
+Более многословный режим:
+
+```powershell
+.\2026-04-11\tools\spin.exe -v -a .\2026-04-18\models\leader_lcr.pml
+```
+
+После этого в текущей рабочей папке появятся `pan.c`, `pan.h`, `pan.b`, `pan.m`, `pan.t`, `pan.p` и временные служебные файлы.
+
+### 5. Собрать `pan.exe`
+
+Если `gcc` уже установлен:
+
+```powershell
+gcc -o pan.exe pan.c
+```
+
+Для некоторых режимов проверки можно добавлять ключи компиляции, например:
+
+```powershell
+gcc -o pan.exe pan.c -DNOCLAIM
+```
+
+### 6. Запустить полную проверку через `pan.exe`
+
+Проверка после ручной сборки:
+
+```powershell
+.\pan.exe
+```
+
+Поиск acceptance cycle:
+
+```powershell
+.\pan.exe -a
+```
+
+Поиск non-progress cycle:
+
+```powershell
+.\pan.exe -l
+```
+
+### 7. Запустить проверку одной командой
+
+SPIN сам сгенерирует `pan.c`, соберет и запустит проверку:
+
+```powershell
+.\2026-04-11\tools\spin.exe -run .\2026-04-18\models\task2_verify_simple_model.pml
+```
+
+Для модели с несколькими LTL-свойствами можно выбрать конкретное имя свойства:
+
+```powershell
+.\2026-04-11\tools\spin.exe -search -ltl p1 .\2026-04-18\models\leader_lcr.pml
+.\2026-04-11\tools\spin.exe -search -ltl p2 .\2026-04-18\models\leader_lcr.pml
+.\2026-04-11\tools\spin.exe -search -ltl p3 .\2026-04-18\models\leader_lcr.pml
+```
+
+### 8. Посмотреть trail после ошибки
+
+Если при проверке появился `.trail`, его можно воспроизвести так:
+
+```powershell
+.\2026-04-11\tools\spin.exe -t .\2026-04-18\models\task2_verify_simple_model.pml
+```
+
+Подробное воспроизведение trail:
+
+```powershell
+.\2026-04-11\tools\spin.exe -p -g -l -t .\2026-04-18\models\task2_verify_simple_model.pml
+```
+
+### 9. Полезные замечания
+
+- Ключ `-i` запускает интерактивную случайную симуляцию.
+- Ключ `-a` генерирует исходник верификатора `pan.c`.
+- Ключ `-run` или `-search` делает генерацию, сборку и запуск проверки одной командой.
+- Ключ `-t` воспроизводит найденный trail.
+- Если нужно проверить формулу по имени, удобно использовать `-search -ltl имя_свойства`.
+- Для повторяемой симуляции можно задавать seed через `-nN`, например `-n123`.
+
 Если нужен полноценный разбор установки и окружения, см. `2026-04-11/docs/INSTALL_PROMELA.md`.
 
 ## Примечание
